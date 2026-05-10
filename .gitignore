@@ -1,0 +1,22 @@
+# Secrets — NEVER commit
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs / runtime artifacts (incl. ad-hoc debug screenshots)
+*.log
+*.wav
+*.mp3
+*.m4a
+cursor_test.png
+debug_*.png
+debug_*.jpg
+
+# IDE
+.vscode/
+.idea/
