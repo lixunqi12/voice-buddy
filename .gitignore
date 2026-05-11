@@ -17,6 +17,9 @@ cursor_test.png
 debug_*.png
 debug_*.jpg
 
+# Personal rule additions — never committed (auto-loaded by rules.py)
+pc-bridge/rules_local.py
+
 # IDE
 .vscode/
 .idea/

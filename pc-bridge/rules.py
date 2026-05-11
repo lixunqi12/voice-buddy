@@ -46,6 +46,21 @@ def match(transcript: str) -> Optional[Match]:
 
 
 # ============================================================
+# Auto-load private rules from `rules_local.py` if it exists.
+# That file is .gitignored so personal triggers never get committed.
+# Just create pc-bridge/rules_local.py with `RULES = [my_rule, ...]`.
+# ============================================================
+try:
+    import rules_local  # type: ignore
+    extra = getattr(rules_local, "RULES", [])
+    if extra:
+        RULES.extend(extra)
+        print(f"[rules] loaded {len(extra)} rule(s) from rules_local.py")
+except ImportError:
+    pass
+
+
+# ============================================================
 # Confirm / cancel detection (used by the tool-calling layer)
 # ============================================================
 _CONFIRM_RE = re.compile(
